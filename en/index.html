@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cornerstone Energy Capital | Energy project development and advisory in Latin America</title>
+<meta name="claude:search" content="English version of a corporate landing page for an energy development, advisory and capital structuring platform in Latin America, aimed at funds, family offices and institutional investors. Institutional asset-manager style in black and white with an illustrated solar and battery plant.">
+<meta name="description" content="Development partner for funds, family offices and investors: origination, development, technical advisory, PPAs, project finance and M&amp;A for solar, BESS and hybrid projects in Chile, Colombia, Ecuador, Peru and Guatemala.">
+<link rel="canonical" href="https://cstone.capital/en/">
+<link rel="alternate" hreflang="es" href="https://cstone.capital/">
+<link rel="alternate" hreflang="en" href="https://cstone.capital/en/">
+<link rel="alternate" hreflang="x-default" href="https://cstone.capital/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Cornerstone Energy Capital">
+<meta property="og:title" content="Cornerstone Energy Capital: the development partner for energy investment in Latin America">
+<meta property="og:description" content="Development, independent technical advisory and capital structuring for solar, BESS and hybrid projects.">
+<meta property="og:url" content="https://cstone.capital/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE institutional asset manager: few words, large type, exact rules, nothing decorative; written for funds and investment committees
+   IDEA the website of a global investment firm: black and white, an editorial image, clear entry points for each kind of investor
+   PICTURE full-bleed illustrated solar + BESS plant at dusk under the hero headline
+   COLOUR white ground, near-black ink, brand navy #080F1D for dark bands, brand green #00DC91 only as a thin accent
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT laptop: headline over the image's quiet sky, figures row beneath; phone: headline, image, figures stacked */
+:root{color-scheme:light dark;
+--navy:#080F1D;--green:#00DC91;--cyan:#25C6E0;
+--bg:light-dark(#ffffff,#0a0f19);--alt:light-dark(#f4f5f7,#111823);--ink:light-dark(#0b0c0e,#f1f3f6);--mute:light-dark(#4a5260,#a3adbb);
+--line:light-dark(#d9dde3,#263142);--strong:light-dark(#0b0c0e,#f1f3f6);--acc:light-dark(#007a4d,#00DC91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--alt)}
+.dark{background:var(--navy);color:#f1f3f6;--mute:#a3adbb;--line:#26324a;--strong:#fff;--acc:#00DC91;--ink:#f1f3f6}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:56px}
+.lbl{font:600 15px Inter,sans-serif;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:28px;height:2px;background:var(--acc)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.more:hover{color:var(--acc)}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:32px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15px/1.05 "Inter Tight",sans-serif;letter-spacing:.06em}
+.logo small{display:block;font-weight:500;font-size:10.5px;color:var(--mute);letter-spacing:.14em;margin-top:3px}
+.links{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--acc)}
+.lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600}
+.lang a,.lang span{padding:8px 6px;text-decoration:none}
+.lang a{color:var(--mute)}
+.lang a:hover{color:var(--ink)}
+.lang span{border-bottom:2px solid var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--strong);color:var(--bg);font-weight:600;text-decoration:none;border:1px solid var(--strong);font-size:16px;cursor:pointer;font-family:inherit;border-radius:0}
+.btn:hover{background:transparent;color:var(--strong)}
+.btn.line{background:transparent;color:var(--strong)}
+.btn.line:hover{background:var(--strong);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.hero{position:relative;background:var(--navy);color:#fff;min-height:min(86svh,760px);display:grid;align-items:end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .txt{position:relative;padding:clamp(120px,14vw,200px) max(5vw,16px) clamp(40px,5vw,72px);background:linear-gradient(180deg,rgba(8,15,29,0) 0%,rgba(8,15,29,.55) 40%,rgba(8,15,29,.92) 100%)}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.02;letter-spacing:-.035em}
+.hero p{color:#c9d2de;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btn{background:#fff;color:#0b0c0e;border-color:#fff}
+.hero .btn:hover{background:transparent;color:#fff}
+.hero .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn.line:hover{background:#fff;color:#0b0c0e}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.figs div{padding:32px 32px 0 0}
+.figs div+div{padding-left:32px;border-left:1px solid var(--line)}
+.figs b{display:block;font:600 clamp(48px,6vw,80px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.figs span{display:block;margin-top:12px;font-weight:600}
+.figs small{display:block;color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:13.5px;margin-top:28px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--strong)}
+.way{padding:36px 40px 40px 0;border-bottom:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.way:nth-child(even){padding-left:40px;padding-right:0;border-left:1px solid var(--line)}
+.way .for{font-size:14px;font-weight:600;color:var(--acc)}
+.way p{color:var(--mute)}
+.way ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.way li{font-size:14px;border:1px solid var(--line);padding:5px 12px}
+.plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.plat div{padding:32px 32px 0 0}
+.plat div+div{padding-left:32px;border-left:1px solid var(--line)}
+.plat h3{margin-bottom:12px}
+.plat p{color:var(--mute);font-size:15.5px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.stage{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:10px}
+.stage .when{font-size:14px;font-weight:600;color:var(--mute)}
+.stage .q{font:500 21px/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.stage ul{list-style:none;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.stage li{font-size:15px;color:var(--mute)}
+.scope{margin-top:24px;color:var(--mute);font-size:15px}
+.gov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--strong)}
+.gov div{padding:28px 28px 0 0}
+.gov div+div{padding-left:28px;border-left:1px solid var(--line)}
+.gov h3{font-size:19px;margin-bottom:10px}
+.gov p{color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.ctry{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--line)}
+.ctry li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font:600 20px "Inter Tight",sans-serif}
+.ctry li small{font:400 15px Inter,sans-serif;color:var(--mute);align-self:center}
+.ctry li.hq small{color:var(--acc);font-weight:600}
+.map{position:relative;height:440px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.tools>div{padding:28px 28px 0 0}
+.tools>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.tools h3{font-size:19px;margin-bottom:8px}
+.tools p{color:var(--mute);font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-bottom:2px solid var(--strong);background:var(--bg);color:var(--ink);min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+#ok{display:none;grid-column:1/-1;border-left:3px solid var(--acc);background:var(--alt);padding:14px 16px}
+footer{background:#05080f;color:#a3adbb;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer b{display:block;color:#fff;font-weight:600;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid #1c2432;padding-top:20px;font-size:13px}
+@media(max-width:900px){.head,.split,.hero .in{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}.way:nth-child(even){padding-left:0;border-left:0}.way{padding-right:0}.plat,.stages,.tools{grid-template-columns:minmax(0,1fr)}.plat div+div,.tools>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}.gov{grid-template-columns:repeat(2,minmax(0,1fr))}.gov div:nth-child(3){padding-left:0;border-left:0}.map{height:320px}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.figs,.gov,form{grid-template-columns:minmax(0,1fr)}.figs div+div,.gov div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}.map{height:260px}.hero{min-height:0}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
+@keyframes dash{to{stroke-dashoffset:-60}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#inicio"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#080F1D"/><path d="M9 25V9h16" fill="none" stroke="#00DC91" stroke-width="3.4"/><path d="M15 25v-10h10" fill="none" stroke="#25C6E0" stroke-width="3.4"/></svg><span>CORNERSTONE<small>ENERGY CAPITAL</small></span></a>
+  <div class="links"><a href="#inversionistas">Investors</a><a href="#plataforma">Platform</a><a href="#advisory">Advisory</a><a href="#gobierno">Governance</a><a href="#mercados">Markets</a></div>
+  <div class="lang" aria-label="Language"><a href="../" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></div>
+  <a class="btn" href="#contacto">Contact us</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <svg id="plant" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="txt"><div class="in">
+    <h1>The development partner for energy investment in Latin America</h1>
+    <div>
+      <p>Funds, family offices and investment teams work with Cornerstone to originate, develop, structure and finance solar, battery storage (BESS) and hybrid projects.</p>
+      <div class="cta"><a class="btn" href="#contacto">Discuss your project</a><a class="btn line" href="#inversionistas">How we work</a></div>
+    </div>
+  </div></div>
+</header>
+
+<section class="band" style="padding-block:clamp(48px,6vw,80px)"><div class="wrap">
+  <div class="figs">
+    <div><b>2 GW</b><span>Developed</span><small>Utility scale, BESS and large self-consumption</small></div>
+    <div><b>100+</b><span>Projects built and supported</span><small>Across all stages, from origination to operation</small></div>
+    <div><b>5</b><span>Focus countries in Latin America</span><small>Chile, Colombia, Ecuador, Peru and Guatemala</small></div>
+  </div>
+  <p class="foot">Track record of the founding team, prior to the incorporation of Cornerstone Energy Capital.</p>
+</div></section>
+
+<section class="band alt" id="inversionistas"><div class="wrap">
+  <div class="head">
+    <div><p class="lbl">For investors</p><h2>Four ways to develop projects with us</h2></div>
+    <p class="lead">Each mandate is designed around the investor's risk appetite, time horizon and the role they want to play in the asset.</p>
+  </div>
+  <div class="ways" id="ways"></div>
+</div></section>
+
+<section class="band" id="plataforma"><div class="wrap">
+  <div class="head">
+    <div><p class="lbl">Integrated platform</p><h2>Development, advisory and capital under one team</h2></div>
+    <p class="lead">One operating company combining engineering, contracts and financing. Each project is structured in its own special purpose vehicle (SPV) when it benefits the investment.</p>
+  </div>
+  <div class="plat">
+    <div><h3>Infrastructure development</h3><p>Origination, permitting, interconnection and development to RTB for utility-scale solar, stand-alone BESS, distributed solar + BESS, hybrids and industrial self-consumption. Construction and operation with EPC and O&amp;M partners.</p></div>
+    <div><h3>Advisory and consulting</h3><p>Independent technical advisory, due diligence, lender's and owner's engineer, landlord advisory and design of private tenders to secure better offers and bidders.</p></div>
+    <div><h3>Capital and transactions</h3><p>PPAs and supply structuring, project finance with debt, equity and co-investment, and M&amp;A of assets and portfolios.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="advisory"><div class="wrap">
+  <div class="head">
+    <div><p class="lbl">Independent technical advisory</p><h2>We support the asset at every stage</h2></div>
+    <p class="lead">An independent technical view for those who invest in, finance or own an energy project.</p>
+  </div>
+  <div class="stages">
+    <article class="stage"><p class="when">Before investing</p><h3>Development and feasibility</h3><p class="q">Is the project viable?</p>
+      <ul><li>Feasibility studies and engineering</li><li>Early-stage technical due diligence</li><li>Landlord advisory</li><li>Private tenders</li></ul></article>
+    <article class="stage"><p class="when">When financing or transacting</p><h3>Financing and transactions</h3><p class="q">Is it bankable, and at what risk?</p>
+      <ul><li>Technical due diligence for banks and funds</li><li>Review of EPC and O&amp;M contracts</li><li>Equipment and supplier assessment</li><li>M&amp;A and refinancing</li></ul></article>
+    <article class="stage"><p class="when">Over the life of the asset</p><h3>Construction and operation</h3><p class="q">Does it perform as promised?</p>
+      <ul><li>Owner's and lender's engineer</li><li>Construction monitoring and testing</li><li>Performance audits</li><li>Asset management</li></ul></article>
+  </div>
+  <p class="scope">Coverage: solar PV, BESS, hybrid projects and associated electrical infrastructure.</p>
+</div></section>
+
+<section class="band" id="gobierno"><div class="wrap">
+  <div class="head">
+    <div><p class="lbl">Governance and independence</p><h2>Institutional discipline in every decision</h2></div>
+    <p class="lead">An integrated platform requires separate roles, disclosed interests and controlled capital.</p>
+  </div>
+  <div class="gov" id="gov"></div>
+</div></section>
+
+<section class="band dark" id="mercados"><div class="wrap split">
+  <div>
+    <p class="lbl">Markets</p>
+    <h2>Based in Chile, developing across the region</h2>
+    <ul class="ctry" id="ctry"></ul>
+  </div>
+  <div class="map" aria-hidden="true"><svg id="map" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet"></svg></div>
+</div></section>
+
+<section class="band alt" id="herramientas"><div class="wrap">
+  <div class="head">
+    <div><p class="lbl">Proprietary tools</p><h2>In-house analytics for sharper decisions</h2></div>
+    <p class="lead">Tools built by our team to evaluate projects and model their financing.</p>
+  </div>
+  <div class="tools">
+    <div><h3>SolarDex</h3><p>Project finance modelling for solar and BESS: power market, technical parameters, CAPEX, scenarios, cash flows, IRR and NPV.</p></div>
+    <div><h3>EvaluatorSolar</h3><p>Technical and economic assessment of self-consumption and net billing: sizing, CAPEX, payback and consumption coverage.</p></div>
+    <div><h3>Asset intelligence</h3><p>Economic and financial tracking of assets and portfolios to support investment, sale or refinancing decisions.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap split" style="align-items:start">
+  <div>
+    <p class="lbl">Contact</p>
+    <h2>Let's discuss your next project</h2>
+    <p class="lead" style="margin-top:18px">Tell us what you are looking to develop, finance or acquire. A Cornerstone partner will reply with a proposal for how we can take part.</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Institution<input id="f-org" name="org" autocomplete="organization"></label>
+    <label>Email<input id="f-mail" name="mail" type="email" autocomplete="email" required></label>
+    <label>Investor type<select id="f-kind" name="kind"><option>Investment fund</option><option>Family office / multi-family office</option><option>Bank or lender</option><option>Developer or IPP</option><option>Industry or mining</option><option>Legal or financial advisor</option><option>Other</option></select></label>
+    <label class="full">Interest<select id="f-type" name="type"><option>Develop projects under mandate</option><option>Co-development or co-investment</option><option>Acquire projects or portfolios</option><option>Technical advisory / due diligence</option><option>PPA or energy supply</option></select></label>
+    <label class="full">Message<textarea id="f-msg" name="msg" placeholder="Market, technology, size (MW/MWh), stage and investment horizon"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Send</button></div>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:56px 28px"><div class="wrap">
+  <div><b>Cornerstone Energy Capital</b>Energy, infrastructure and advisory platform for Latin America. Where Energy Projects Meet Capital.</div>
+  <div><b>Investors</b><a href="#inversionistas">Ways to work with us</a><a href="#gobierno">Governance</a><a href="#contacto">Contact</a></div>
+  <div><b>Platform</b><a href="#plataforma">Development</a><a href="#advisory">Technical advisory</a><a href="#herramientas">Tools</a></div>
+  <div><b>Markets</b>Chile · Colombia · Ecuador · Peru · Guatemala</div>
+  <p class="legal">© 2026 Cornerstone Energy Capital. The information on this site is for reference only and does not constitute an offer of securities or an investment recommendation.</p>
+</div></footer>
+
+<script>
+{
+const ways=[
+ ['Development under mandate','Funds and family offices building their own pipeline','We originate and develop projects tailored to your investment thesis, through RTB, construction or operation.',['Origination','Permitting','Interconnection','RTB']],
+ ['Co-development and co-investment','Investors seeking aligned interests','We develop alongside you and, where it makes sense, co-invest through project-level vehicles (SPVs).',['SPV','Co-investment','Project finance']],
+ ['Project acquisition','Teams looking to enter at later stages','Access to solar, BESS and hybrid projects in development or ready to build, with due diligence and transaction structuring.',['M&A','Portfolios','Due diligence']],
+ ['Independent advisory','Banks, funds and their legal counsel','Independent technical review to invest, lend or acquire with a full view of the risks.',['Technical DD','Lender’s engineer','Owner’s engineer']]];
+document.getElementById('ways').innerHTML=ways.map(w=>`<article class="way"><p class="for">${w[1]}</p><h3>${w[0]}</h3><p>${w[2]}</p><ul>${w[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const gov=[
+ ['Independence by contract','Scope, responsibilities and conflicts of interest defined in every mandate.'],
+ ['Advisory separate from investment','Any own stake in an asset is disclosed and approved by a committee.'],
+ ['Vetted partners','Network of EPC, O&M, engineering, manufacturers and legal and financial advisors.'],
+ ['Capital discipline','Investment milestones, project budgets, guarantees and monthly financial control.']];
+document.getElementById('gov').innerHTML=gov.map(g=>`<div><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+
+const ctry=[['Chile','Local office',1,168,330],['Colombia','Development',0,190,110],['Ecuador','Development',0,150,150],['Peru','Development',0,170,215],['Guatemala','Development',0,95,40]];
+document.getElementById('ctry').innerHTML=ctry.map(c=>`<li class="${c[2]?'hq':''}">${c[0]}<small>${c[1]}</small></li>`).join('');
+
+{
+ const m=document.getElementById('map');
+ const shape=[[60,10,150,60],[120,40,190,90],[150,80,330,200],[150,190,330,270],[170,260,300,330],[200,320,270,380],[220,370,250,410]];
+ const pts=[];
+ for(let y=10;y<415;y+=11)for(let x=40;x<360;x+=11){if(shape.some(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])){const sx=x+(Math.sin(y*.13)*8);pts.push(`<circle cx="${sx.toFixed(1)}" cy="${y}" r="2.4" fill="#26324a"/>`)}}
+ const hq=ctry[0];
+ const links=ctry.slice(1).map(c=>`<path class="flow" d="M${hq[3]} ${hq[4]} Q ${(hq[3]+c[3])/2-40} ${(hq[4]+c[4])/2} ${c[3]} ${c[4]}" fill="none" stroke="#8fa3bd" stroke-width="1.4" stroke-dasharray="5 6" style="animation:dash 3s linear infinite"/>`).join('');
+ const dots=ctry.map((c,i)=>`<circle cx="${c[3]}" cy="${c[4]}" r="${i?4.5:7}" fill="${i?'#fff':'#00DC91'}"/>`).join('');
+ m.innerHTML=pts.join('')+links+dots;
+}
+
+{
+ const s=document.getElementById('plant');let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;const Y=300;
+ let h=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060b16"/><stop offset=".6" stop-color="#13213a"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+ <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8c47e" stop-opacity=".85"/><stop offset=".3" stop-color="#DAAE5D" stop-opacity=".25"/><stop offset="1" stop-color="#DAAE5D" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5d90"/><stop offset="1" stop-color="#122744"/></linearGradient>
+ <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a40"/><stop offset="1" stop-color="#070c16"/></linearGradient></defs>
+ <rect width="1600" height="700" fill="url(#sky)"/><circle cx="1220" cy="${Y+210}" r="320" fill="url(#sunG)"/><circle cx="1220" cy="${Y+214}" r="40" fill="#efcf8f"/>`;
+ h+=`<g transform="translate(0 ${Y})"><path d="M0 220 C200 170 380 200 560 180 S900 150 1100 190 1450 170 1600 196 V400 H0Z" fill="#1a2740" opacity=".9"/>`;
+ h+=`<path d="M0 240 C260 215 520 236 760 222 S1180 205 1600 228 V400 H0Z" fill="#162236"/><rect y="236" width="1600" height="164" fill="url(#gnd)"/>`;
+ [[1290,252,.7],[1440,248,.95],[1580,244,1.2]].forEach(([x,y,k])=>{h+=`<g transform="translate(${x} ${y}) scale(${k})" stroke="#4d6180" stroke-width="2.2" fill="none"><path d="M-14 0 L-4 -110 L4 -110 L14 0 M-10 -30 H10 M-7 -60 H7 M-24 -90 H24 M-18 -104 H18 M-12 -2 L8 -58 M12 -2 L-8 -58"/></g>`});
+ const wire='M1084 278 Q1200 160 1290 175 Q1360 186 1440 152 Q1510 128 1580 120';
+ h+=`<path d="${wire}" fill="none" stroke="#00DC91" stroke-width="2"/><path class="flow" d="${wire}" fill="none" stroke="#d9fff0" stroke-width="2" stroke-dasharray="4 26" style="animation:dash 1.6s linear infinite"/>`;
+ for(let row=0;row<5;row++){const y=262+row*26,sc=.7+row*.17,w=46*sc,gap=8*sc,n=Math.ceil(1000/(w+gap));const x0=-30+row*-12;
+  for(let i=0;i<n;i++){const x=x0+i*(w+gap);if(x>960)break;const t=8*sc,hh=16*sc;
+   h+=`<polygon points="${x},${y} ${x+w},${y} ${x+w+t},${y+hh} ${x+t},${y+hh}" fill="url(#pv)" stroke="#5b86b8" stroke-width=".8"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2+t}" y2="${y+hh}" stroke="#3b6696" stroke-width=".6"/><rect x="${x+t*.7}" y="${y+hh}" width="${2*sc}" height="${6*sc}" fill="#070c16"/>`;}}
+ for(let i=0;i<4;i++){const x=960+i*34,y=244+i*12,w=120,hh=46;
+  h+=`<g><polygon points="${x},${y} ${x+w},${y} ${x+w+16},${y-10} ${x+16},${y-10}" fill="#e3e9f0"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#c6d1dd"/><polygon points="${x+w},${y} ${x+w+16},${y-10} ${x+w+16},${y+hh-10} ${x+w},${y+hh}" fill="#8b9bb0"/>`;
+  for(let d=0;d<5;d++)h+=`<rect x="${x+8+d*22}" y="${y+8}" width="16" height="30" fill="none" stroke="#a2b2c4" stroke-width="1"/>`;
+  h+=`<rect x="${x}" y="${y+hh-5}" width="${w}" height="5" fill="#00DC91"/><polygon points="${x},${y+hh} ${x+w},${y+hh} ${x+w+30},${y+hh+8} ${x+30},${y+hh+8}" fill="#050a14" opacity=".5"/></g>`;}
+ h+=`</g>`;
+ for(let i=0;i<90;i++){h+=`<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*380).toFixed(0)}" r="${(r()*1.2+.3).toFixed(1)}" fill="#d6e6ff" opacity="${(r()*.45+.15).toFixed(2)}"/>`}
+ s.innerHTML=h;
+}
+
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
+ ok.style.display='block';
+ if(!n.value.trim()||!/^\S+@\S+\.\S+$/.test(m.value)){ok.textContent='Please enter your name and a valid email.';return}
+ ok.textContent='Thank you, '+n.value.trim()+'. Preview: this form is not yet connected to an email inbox or CRM.';f.reset()});
+}
+</script>
+</body>
+</html>
