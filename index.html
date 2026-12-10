@@ -141,6 +141,29 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c2432;padding-top:20px;fon
 @media(max-width:600px){.links{display:none}.figs,.gov,form{grid-template-columns:minmax(0,1fr)}.figs div+div,.gov div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}.map{height:260px}.hero{min-height:0}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
 @keyframes dash{to{stroke-dashoffset:-60}}
+
+.wa-btn{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;border:0;border-radius:999px;padding:0 20px 0 14px;height:56px;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa-btn svg{width:28px;height:28px}
+.wa-btn:hover{background:#1ebe5b}
+.wa-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wa{position:fixed;right:20px;bottom:88px;z-index:51;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 110px));display:none;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3);background:#efeae2;color:#111b21;font:15px/1.45 Inter,sans-serif}
+.wa.open{display:flex}
+.wa-h{background:#075E54;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.wa-h .av{width:40px;height:40px;border-radius:50%;background:#00DC91;color:#04121a;display:grid;place-items:center;font:700 18px "Inter Tight",sans-serif;flex:none}
+.wa-h b{display:block;font-weight:600}
+.wa-h small{display:block;font-size:12.5px;color:#cfe9e4}
+.wa-x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;width:44px;height:44px}
+.wa-log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background-color:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.wa-m{max-width:82%;padding:7px 10px 8px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.wa-m.bot{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.wa-m.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
+.wa-m.typing{color:#667781;font-style:italic}
+.wa-note{align-self:center;background:#fff7d6;color:#54656f;font-size:12.5px;padding:5px 10px;border-radius:6px;text-align:center;max-width:92%}
+.wa-f{display:flex;gap:8px;padding:8px;background:#f0f2f5}
+.wa-f input{flex:1;border:0;border-radius:22px;padding:0 16px;height:44px;font:16px Inter,sans-serif;background:#fff;color:#111b21;min-width:0}
+.wa-f button{width:44px;height:44px;border-radius:50%;border:0;background:#00a884;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.wa-f button:disabled{opacity:.5}
+@media(max-width:600px){.wa-btn span{display:none}.wa-btn{padding:0;width:56px;justify-content:center}.wa{right:12px;bottom:84px}}
 </style>
 </head>
 <body>
@@ -264,6 +287,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c2432;padding-top:20px;fon
   <p class="legal">© 2026 Cornerstone Energy Capital. La información de este sitio es referencial y no constituye una oferta de valores ni una recomendación de inversión.</p>
 </div></footer>
 
+<button class="wa-btn" id="wa-open" aria-controls="wa" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg><span>Habla con Charly</span></button>
+<section class="wa" id="wa" role="dialog" aria-label="Habla con Charly">
+  <div class="wa-h"><span class="av" aria-hidden="true">C</span><div><b>Charly · Cornerstone</b><small>Asistente virtual · responde al instante</small></div><button class="wa-x" id="wa-close" aria-label="Cerrar chat">×</button></div>
+  <div class="wa-log" id="wa-log" aria-live="polite"></div>
+  <form class="wa-f" id="wa-f"><input id="wa-in" autocomplete="off" maxlength="1500" placeholder="Escribe un mensaje" aria-label="Escribe un mensaje"><button id="wa-send" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>
+</section>
 <script>
 {
 const ways=[
@@ -329,6 +358,30 @@ f.addEventListener('submit',async e=>{e.preventDefault();const n=document.getEle
  try{await fetch(url,{method:'POST',mode:'no-cors',body:data});ok.textContent='Gracias, {n}. Recibimos su mensaje y le responderemos a la brevedad.'.replace('{n}',name);f.reset()}
  catch(err){ok.textContent='No pudimos enviar el mensaje. Intente nuevamente en unos minutos.'}
  finally{sb.disabled=false}});
+}
+{
+ const L={"btn": "Habla con Charly", "sub": "Asistente virtual · responde al instante", "close": "Cerrar chat", "ph": "Escribe un mensaje", "send": "Enviar", "hello": "¡Hola! Soy Charly, el asistente virtual de Cornerstone Energy Capital. ¿Buscas desarrollar, invertir o evaluar un proyecto de energía? Cuéntame y te oriento. Si quieres que un socio te contacte, déjame tu correo.", "note": "Asistente con IA. Si dejas tu correo, compartimos esta conversación con nuestro equipo para responderte.", "typing": "Charly está escribiendo…", "err": "No pude conectarme. Escríbenos a consulting@cnecholding.com o deja tu correo aquí.", "preview": "Vista previa: el chat aún no está conectado.", "lead": "Listo, enviamos tu contacto al equipo. Te escribirán pronto."},lang='es';
+ const box=document.getElementById('wa'),log=document.getElementById('wa-log'),ob=document.getElementById('wa-open'),inp=document.getElementById('wa-in'),sendB=document.getElementById('wa-send');
+ const url=document.getElementById('f').dataset.endpoint;
+ let hist=[],leadSent=false,busy=false,started=false;
+ try{const sv=JSON.parse(sessionStorage.getItem('cs-chat')||'null');if(sv){hist=sv.h||[];leadSent=!!sv.l}}catch(e){}
+ const save=()=>{try{sessionStorage.setItem('cs-chat',JSON.stringify({h:hist,l:leadSent}))}catch(e){}};
+ const add=(txt,cls)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+ const start=()=>{if(started)return;started=true;add(L.note,'wa-note');add(L.hello,'wa-m bot');hist.forEach(m=>add(m.content,'wa-m '+(m.role==='user'?'me':'bot')))};
+ const setOpen=o=>{box.classList.toggle('open',o);ob.setAttribute('aria-expanded',o);if(o){start();setTimeout(()=>inp.focus(),50)}};
+ ob.addEventListener('click',()=>setOpen(!box.classList.contains('open')));
+ document.getElementById('wa-close').addEventListener('click',()=>setOpen(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))setOpen(false)});
+ document.getElementById('wa-f').addEventListener('submit',async e=>{e.preventDefault();const q=inp.value.trim();if(!q||busy)return;
+  inp.value='';add(q,'wa-m me');hist.push({role:'user',content:q});save();
+  if(!url){add(L.preview,'wa-note');return}
+  busy=true;sendB.disabled=true;const ty=add(L.typing,'wa-m bot typing');
+  try{const body=new URLSearchParams({action:'chat',lang,leadSent:leadSent?'1':'0',messages:JSON.stringify(hist.slice(-30))});
+   const r=await fetch(url,{method:'POST',body});const d=await r.json();ty.remove();
+   const a=String(d.reply||L.err);add(a,'wa-m bot');hist.push({role:'assistant',content:a});
+   if(d.leadSent&&!leadSent){leadSent=true;add(L.lead,'wa-note')}save()}
+  catch(err){ty.remove();add(L.err,'wa-m bot')}
+  finally{busy=false;sendB.disabled=false;inp.focus()}});
 }
 </script>
 </body>
