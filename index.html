@@ -80,16 +80,16 @@ nav .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);fl
 .proc h3{margin-bottom:8px}
 .proc p{color:var(--mute);font-size:15.5px}
 .decide{margin-top:40px;font:500 clamp(19px,2vw,23px)/1.4 "Source Serif 4",serif;max-width:52ch}
-.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px}
-.life div{border-top:3px solid var(--cyan);padding-top:18px}
-.life div:nth-child(2){border-color:#14a0b8}
-.life div:nth-child(3){border-color:var(--acc)}
-.life h3{margin-bottom:8px}
-.life p{color:var(--mute);font-size:15.5px}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.svc div{padding:20px 22px 20px 0;border-bottom:1px solid var(--line)}
-.svc h3{font:600 16px Inter,sans-serif;margin-bottom:6px;letter-spacing:0}
-.svc p{color:var(--mute);font-size:15px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:st}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-17px;top:44px;width:14px;height:14px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+.stage .n{display:flex;align-items:center;gap:12px;font:600 14px Inter,sans-serif;color:var(--acc)}
+.stage .n i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);font-style:normal}
+.stage .q{font:500 19px/1.35 "Source Serif 4",Georgia,serif;color:var(--mute)}
+.stage ul{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.stage li{font-size:15px;font-weight:500;display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px}
+.stage li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:8px}
+.scope{margin-top:28px;color:var(--mute);font-size:15px}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 20px}
 .who div{border-left:2px solid var(--acc);padding-left:18px}
 .who h3{font-size:19px;margin-bottom:8px}
@@ -122,8 +122,8 @@ textarea{min-height:110px;resize:vertical}
 #ok{display:none;grid-column:1/-1;background:rgba(0,220,145,.12);border:1px solid var(--green);border-radius:8px;padding:14px;color:#cffbe9}
 footer{background:#050a14;color:#9BABBE;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-@media(max-width:900px){.hero .top,.head,.split,.tools{grid-template-columns:minmax(0,1fr)}.pillars,.life{grid-template-columns:minmax(0,1fr)}.svc,.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.proc::before{display:none}.gov{grid-template-columns:minmax(0,1fr)}.map{height:320px}}
-@media(max-width:600px){.links{display:none}.svc,.thesis,.proc,.figs,form{grid-template-columns:minmax(0,1fr)}.thesis{gap:24px}.thesis div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:24px}.figs div{border-right:0;border-bottom:1px solid #1d2a3d}.gov div{grid-template-columns:minmax(0,1fr);gap:6px}.map{height:260px}.figs+p{text-align:left}}
+@media(max-width:900px){.hero .top,.head,.split,.tools{grid-template-columns:minmax(0,1fr)}.pillars,.stages{grid-template-columns:minmax(0,1fr)}.stage::after{display:none}.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.proc::before{display:none}.gov{grid-template-columns:minmax(0,1fr)}.map{height:320px}}
+@media(max-width:600px){.links{display:none}.thesis,.proc,.figs,form{grid-template-columns:minmax(0,1fr)}.thesis{gap:24px}.thesis div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:24px}.figs div{border-right:0;border-bottom:1px solid #1d2a3d}.gov div{grid-template-columns:minmax(0,1fr);gap:6px}.map{height:260px}.figs+p{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
 @keyframes dash{to{stroke-dashoffset:-60}}
 </style>
@@ -204,15 +204,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 
 <section class="band alt" id="advisory"><div class="wrap">
   <div class="head">
-    <div><p class="kick">Advisory técnico independiente</p><h2>Acompañamos el activo en cada etapa de su vida</h2></div>
-    <p class="lead">Para inversionistas, financiadores, desarrolladores, propietarios de activos y fabricantes, en solar fotovoltaica, BESS, proyectos híbridos e infraestructura eléctrica asociada.</p>
+    <div><p class="kick">Advisory técnico independiente</p><h2>Acompañamos el activo en cada etapa</h2></div>
+    <p class="lead">Una mirada técnica independiente para quien invierte, financia o es dueño de un proyecto de energía.</p>
   </div>
-  <div class="life">
-    <div><h3>Desarrollo y factibilidad</h3><p>Due diligence técnica inicial: recurso, emplazamiento, tecnología, conexión, permisos, ingeniería y estimaciones CAPEX/OPEX.</p></div>
-    <div><h3>Financiamiento y transacción</h3><p>Technical due diligence para bancos y fondos: modelos, contratos EPC y O&amp;M, riesgos, contingencias y soporte al cierre financiero.</p></div>
-    <div><h3>Construcción y operación</h3><p>Owner's y lender's engineer: seguimiento de obra, calidad, pruebas, aceptación, auditorías, desempeño y optimización del activo.</p></div>
+  <div class="stages">
+    <article class="stage"><p class="n"><i>1</i>Antes de invertir</p><h3>Desarrollo y factibilidad</h3><p class="q">¿El proyecto es viable?</p>
+      <ul><li>Estudios de factibilidad e ingeniería</li><li>Due diligence técnica inicial</li><li>Landlord advisory</li><li>Licitaciones privadas</li></ul></article>
+    <article class="stage"><p class="n"><i>2</i>Al financiar o transar</p><h3>Financiamiento y transacción</h3><p class="q">¿Es financiable y a qué riesgo?</p>
+      <ul><li>Technical due diligence para bancos y fondos</li><li>Revisión de contratos EPC y O&amp;M</li><li>Evaluación de equipos y proveedores</li><li>M&amp;A y refinanciamiento</li></ul></article>
+    <article class="stage"><p class="n"><i>3</i>Durante la vida del activo</p><h3>Construcción y operación</h3><p class="q">¿Rinde lo que se prometió?</p>
+      <ul><li>Owner's y lender's engineer</li><li>Seguimiento de obra y pruebas</li><li>Auditorías de desempeño</li><li>Asset management</li></ul></article>
   </div>
-  <div class="svc" id="svc"></div>
+  <p class="scope">Solar fotovoltaica · BESS · híbridos · infraestructura eléctrica asociada</p>
 </div></section>
 
 <section class="band" id="clientes"><div class="wrap">
@@ -275,16 +278,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 
 <script>
 {
-const svc=[
- ['Technical due diligence','Riesgos técnicos, permisos, conexión, producción, CAPEX/OPEX y documentación contractual.'],
- ['Lender’s / owner’s engineer','Ingeniería y contratistas, hitos, cronograma, calidad, pruebas y condiciones de desembolso.'],
- ['Estudios y diseño','Factibilidad, ingeniería conceptual y básica, estudios eléctricos, especificaciones y presupuestos.'],
- ['Supply chain y equipos','Evaluación de fabricantes, equipos, garantías, inspecciones y control de calidad.'],
- ['Operación y asset management','Auditorías, desempeño, disponibilidad, degradación, mantenimiento y mejoras.'],
- ['M&A y refinanciamiento','Due diligence de compra o venta, repotenciación, hibridación y estrategia de salida.'],
- ['Landlord advisory','Acompañamiento a propietarios de terrenos e inmuebles en la evaluación y negociación de proyectos.'],
- ['Licitaciones privadas','Diseño y conducción de procesos competitivos para obtener mejores ofertas y oferentes.']];
-document.getElementById('svc').innerHTML=svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 const who=[
  ['Family offices y multifamily offices','Proyectos estructurados a medida para invertir en energía con riesgos y retornos claros.'],
