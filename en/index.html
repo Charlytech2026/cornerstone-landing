@@ -126,6 +126,9 @@ label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-bottom:2px solid var(--strong);background:var(--bg);color:var(--ink);min-height:48px;width:100%;border-radius:0}
 textarea{min-height:110px;resize:vertical}
 .full{grid-column:1/-1}
+.mailto{margin-top:28px;display:grid;gap:4px}
+.mailto span{font-size:14px;color:var(--mute)}
+.mailto a{font:600 20px "Inter Tight",sans-serif;text-decoration:none;border-bottom:2px solid var(--acc);justify-self:start;overflow-wrap:anywhere}
 #ok{display:none;grid-column:1/-1;border-left:3px solid var(--acc);background:var(--alt);padding:14px 16px}
 footer{background:#05080f;color:#a3adbb;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
@@ -237,8 +240,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c2432;padding-top:20px;fon
     <p class="lbl">Contact</p>
     <h2>Let's discuss your next project</h2>
     <p class="lead" style="margin-top:18px">Tell us what you are looking to develop, finance or acquire. A Cornerstone partner will reply with a proposal for how we can take part.</p>
+    <p class="mailto"><span>Or email us directly</span><a href="mailto:consulting@cnecholding.com">consulting@cnecholding.com</a></p>
   </div>
-  <form id="f" novalidate>
+  <form id="f" novalidate data-endpoint="">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
     <label>Institution<input id="f-org" name="org" autocomplete="organization"></label>
     <label>Email<input id="f-mail" name="mail" type="email" autocomplete="email" required></label>
@@ -251,7 +256,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c2432;padding-top:20px;fon
 </div></section>
 
 <footer class="band" style="padding-block:56px 28px"><div class="wrap">
-  <div><b>Cornerstone Energy Capital</b>Energy, infrastructure and advisory platform for Latin America. Where Energy Projects Meet Capital.</div>
+  <div><b>Cornerstone Energy Capital</b>Energy, infrastructure and advisory platform for Latin America. Where Energy Projects Meet Capital.<a href="mailto:consulting@cnecholding.com" style="margin-top:10px;color:#fff">consulting@cnecholding.com</a></div>
   <div><b>Investors</b><a href="#inversionistas">Ways to work with us</a><a href="#gobierno">Governance</a><a href="#contacto">Contact</a></div>
   <div><b>Platform</b><a href="#plataforma">Development</a><a href="#advisory">Technical advisory</a><a href="#herramientas">Tools</a></div>
   <div><b>Markets</b>Chile · Colombia · Ecuador · Peru · Guatemala</div>
@@ -312,11 +317,17 @@ document.getElementById('ctry').innerHTML=ctry.map(c=>`<li class="${c[2]?'hq':''
  s.innerHTML=h;
 }
 
-const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
+const f=document.getElementById('f'),ok=document.getElementById('ok'),sb=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
  ok.style.display='block';
  if(!n.value.trim()||!/^\S+@\S+\.\S+$/.test(m.value)){ok.textContent='Please enter your name and a valid email.';return}
- ok.textContent='Thank you, '+n.value.trim()+'. Preview: this form is not yet connected to an email inbox or CRM.';f.reset()});
+ const name=n.value.trim(),url=f.dataset.endpoint;
+ if(!url){ok.textContent='Preview: this form is not yet connected to email.';return}
+ const data=new URLSearchParams(new FormData(f));data.set('lang','en');
+ sb.disabled=true;ok.textContent='Sending…';
+ try{await fetch(url,{method:'POST',mode:'no-cors',body:data});ok.textContent='Thank you, {n}. We have received your message and will reply shortly.'.replace('{n}',name);f.reset()}
+ catch(err){ok.textContent='We could not send your message. Please try again in a few minutes.'}
+ finally{sb.disabled=false}});
 }
 </script>
 </body>
