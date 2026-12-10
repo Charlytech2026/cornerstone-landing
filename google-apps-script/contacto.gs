@@ -158,3 +158,9 @@ function texto_(t) {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Prueba manual: elige "probarClaude" junto a Depurar y presiona Ejecutar.
+// El resultado o el error exacto aparece en el Registro de ejecución.
+function probarClaude() {
+  console.log(claude_([{ role: 'user', content: 'Hola, ¿qué hace Cornerstone?' }]));
+}
